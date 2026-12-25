@@ -12,14 +12,18 @@ class Character:
         self.name = name
         self.health = health
 
+# Load icon image
+new_icon = pygame.image.load("icon.png")
+pygame.display.set_icon(new_icon)
+
 # Colours
 BACKGROUND = (255, 255, 255)
  
 # Setup Game & Screen
 FPS = 60
 fpsClock = pygame.time.Clock()
-WINDOW_WIDTH = 1000
-WINDOW_HEIGHT = 600
+WINDOW_WIDTH = 1280
+WINDOW_HEIGHT = 800
  
 WINDOW = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
 pygame.display.set_caption('Project Zero')                        # Edit game title here
@@ -44,5 +48,5 @@ def main () :
     WINDOW.fill(BACKGROUND)
     pygame.display.update()
     fpsClock.tick(FPS)
- 
+   
 main()
