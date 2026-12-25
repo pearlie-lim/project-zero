@@ -5,7 +5,13 @@
 import pygame, sys, random
 from pygame.locals import *
 pygame.init()
- 
+
+# Characters
+class Character:
+    def __init__(self, name, health):
+        self.name = name
+        self.health = health
+
 # Colours
 BACKGROUND = (255, 255, 255)
  
@@ -17,9 +23,10 @@ WINDOW_HEIGHT = 600
  
 WINDOW = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
 pygame.display.set_caption('Project Zero')                        # Edit game title here
- 
+
 # The main function that controls the game
 def main () :
+  player = Character("Player", 100)     # See Gamedev Log 1
   looping = True
   
   # The main game loop
