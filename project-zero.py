@@ -27,14 +27,14 @@ def gameSetup ():
   icon = pygame.image.load("icon.png")
   pygame.display.set_icon(icon)
 
-  player = Character()
+  player = Character("playerKnife")
 
   WINDOW.fill("white")
   WINDOW.blit(player.img, player.imgLocation)
 
 class Character:
-    def __init__(self):
-        self.imgPath="graphics\\playerKnife.png"
+    def __init__(self, charType):
+        self.imgPath="graphics\\" + charType + ".png"
         self.location = WINDOW_WIDTH*1/2, WINDOW_HEIGHT*1/2
         self.draw()
     
