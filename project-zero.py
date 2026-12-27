@@ -24,9 +24,16 @@ def main () :
     pygame.display.update()
     fpsClock.tick(FPS)
 
+# MIGHT PUT THIS IN A SEPARATE SCRIPT IN FUTURE
 def checkKeypress(key):
-   if key == pygame.K_SPACE:
-      print("its spacing time")
+   if key == pygame.K_UP or pygame.K_w : # do this in keybind.py
+      print("its upping time")
+   if key == pygame.K_DOWN:
+      pass
+   if key == pygame.K_LEFT:
+      pass
+   if key == pygame.K_RIGHT:
+      pass
    
 def gameSetup ():
   WINDOW = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
