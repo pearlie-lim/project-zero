@@ -1,6 +1,5 @@
-import pygame
+import pygame, worldData
 from sys import exit
-import worldData
 pygame.init()
 
 FPS = 60
@@ -9,7 +8,6 @@ sizes = pygame.display.get_desktop_sizes()
 scaled_sizes = [(int(w * 3 / 4), int(h * 3 / 4)) for w, h in sizes]
 WINDOW_WIDTH, WINDOW_HEIGHT = scaled_sizes[0]
 
-# Game loop
 def main () :
   running = True
   while running :
@@ -20,8 +18,7 @@ def main () :
          key = event.key
          checkKeypress(key)
 
-    # Render elements of the game
-    pygame.display.update()
+    pygame.display.update() # Render elements of the game
     fpsClock.tick(FPS)
 
 # MIGHT PUT THIS IN A SEPARATE SCRIPT IN FUTURE
@@ -33,6 +30,9 @@ def checkKeypress(key):
    if key == pygame.K_LEFT:
       pass
    if key == pygame.K_RIGHT:
+      pass
+   if key == pygame.K_m:
+      # opens the map img
       pass
    
 def gameSetup ():
@@ -56,6 +56,12 @@ class Character:
        self.img = pygame.image.load(self.imgPath)
        self.imgPosition = self.img.get_rect()
        self.imgPosition.center = self.position
+
+class Room:
+   def __init__(self, name, objects=None, exits=None):
+      self.name = name
+      self.objects = objects or {}
+      self.exits = exits or {}
 
 gameSetup()
 
