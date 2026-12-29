@@ -1,6 +1,9 @@
-import pygame, worldData
+import pygame, worldData, keybind
 from sys import exit
 pygame.init()
+
+currentRoom = worldData.generateDungeon()
+worldData.generateExits() #yeahh i gave up
 
 FPS = 60
 fpsClock = pygame.time.Clock()
@@ -16,24 +19,27 @@ def main () :
          running = False
       if event.type == pygame.KEYDOWN:
          key = event.key
-         checkKeypress(key)
+         checkKey(key)
+         moveRooms()
 
     pygame.display.update() # Render elements of the game
     fpsClock.tick(FPS)
 
 # MIGHT PUT THIS IN A SEPARATE SCRIPT IN FUTURE
-def checkKeypress(key):
-   if key == pygame.K_UP or pygame.K_w : # do this in keybind.py
-      print("its upping time")
-   if key == pygame.K_DOWN:
-      pass
-   if key == pygame.K_LEFT:
-      pass
-   if key == pygame.K_RIGHT:
-      pass
-   if key == pygame.K_m:
-      # opens the map img
-      pass
+def checkKey(key): #i gave up bro
+    global currentRoom
+    if key in keybind.keybinds["north"]:
+        direction = "north"
+    elif key in keybind.keybinds["south"]:
+        direction = "south"
+    elif key in keybind.keybinds["west"]:
+        direction = "west"
+    elif key in keybind.keybinds["east"]:
+        direction = "east"
+    else:
+        return
+    currentRoom = worldData.moveRooms(currentRoom, direction)
+    print("Current room:", currentRoom)
    
 def gameSetup ():
   WINDOW = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
@@ -57,11 +63,14 @@ class Character:
        self.imgPosition = self.img.get_rect()
        self.imgPosition.center = self.position
 
-class Room:
+class Room: #???
    def __init__(self, name, objects=None, exits=None):
       self.name = name
       self.objects = objects or {}
       self.exits = exits or {}
+
+def moveRooms():
+   pass
 
 gameSetup()
 
